@@ -1,5 +1,7 @@
 Для описания сериализации простых типов используется конструкция ```value```:
 
+[Содержание...](http://github.lan/cpp/wjson/wikis/home)
+
 ```cpp
 template<typename T, int R = -1>
 struct value
@@ -154,3 +156,6 @@ Tail: XYZ
 ### Специализации для пользовательских типов
 
 TODO:
+
+
+[Содержание...](http://github.lan/cpp/wjson/wikis/home)
