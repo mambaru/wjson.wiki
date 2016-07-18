@@ -1,6 +1,6 @@
-Для описания сериализации простых типов используется конструкция ```value```:
+[Назад...](http://github.lan/cpp/wjson/wikis/home)
 
-[Содержание...](http://github.lan/cpp/wjson/wikis/home)
+Для описания сериализации простых типов используется конструкция ```value```:
 
 ```cpp
 template<typename T, int R = -1>
@@ -158,4 +158,4 @@ Tail: XYZ
 TODO:
 
 
-[Содержание...](http://github.lan/cpp/wjson/wikis/home)
+[Надад...](http://github.lan/cpp/wjson/wikis/home)
