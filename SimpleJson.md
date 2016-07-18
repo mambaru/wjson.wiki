@@ -69,8 +69,88 @@ false: Invalid Bool
 
 ### Интегральные типы 
 
+Десериализация будет валидной, если первым символом в строке будет цифра. При десериализации 
+переполнение не отслеживается и будет производиться до первого не цифры.
+
+```cpp
+  typedef ::wjson::value<short>::serializer serializer_t;
+  short value = 0;
+  std::string json="12356789XYZ";
+  ::wjson::json_error e;
+  std::string::iterator itr = serializer_t()(value, json.begin(), json.end(), &e );
+  std::cout << value << ": ";
+  std::cout << ::wjson::strerror::message(e) << std::endl;
+  std::cout << "Tail: " << std::string( itr, json.end() ) << std::endl; 
+  serializer_t()(value, std::ostreambuf_iterator<char>(std::cout));
+  std::cout << std::endl; 
+```
+
+Вывод:
+
+```
+-29515: Valid JSON
+Tail: XYZ
+-29515
+```
+
+
 ### Числа с плавающей точкой 
+
+**Примечание:** *При сериализации/десериализации используется ```std::stringstream```, поэтому есть существенная просадка по производительности по сравнению с другими типами.* 
+
+В зависимости от значения параметра R сериализация возможна в формате с фиксированной или плавающей точкой. При десериализации формат не важен.
+
+```cpp
+  typedef ::wjson::value<long double>::serializer serializer_t;
+  typedef ::wjson::value<long double, 4 >::serializer serializer4_t;
+
+  long double value = 0.00000001234501;
+  std::cout << value << std::endl;
+
+  std::string json;
+  serializer_t()(value, std::back_inserter(json)); 
+  std::cout << json << std::endl;
+
+  serializer_t()(value, json.begin(), json.end(), 0 ); 
+  std::cout << value << std::endl;
+
+  value=-1;
+  serializer4_t()(value, json.begin(), json.end(), 0 ); 
+  std::cout << value << std::endl;
+
+  std::cout << std::endl;
+
+  value=12345.12345;
+  json.clear();
+  serializer4_t()(value, std::back_inserter(json)); 
+  std::cout << json << std::endl;
+
+  value=-1;
+  serializer4_t()(value, json.begin(), json.end(), 0 ); 
+  std::cout << value << std::endl;
+
+  value=-1;
+  serializer_t()(value, json.begin(), json.end(), 0 ); 
+  std::cout << value << std::endl;
+```
+
+Вывод:
+
+```
+1.2345e-08
+1.234501e-08
+1.2345e-08
+1.2345e-08
+
+12345.1234
+12345.1
+12345.1
+```
 
 ### Строки
 
+В качестве контейнера строк, помимо `std::string`, могут использоваться `std::vector` и си массивы, например `char str[128]`. Указатели типа `char *` не поддерживаются.
+
 ### Специализации для пользовательских типов
+
+TODO:
