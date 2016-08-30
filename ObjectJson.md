@@ -22,12 +22,7 @@ using member_list = typename fas::type_list_n<Args...>::type;
 
 JSON-описание поля структуры:
 ```cpp
-template<
-  typename N, 
-  typename T,
-  typename M, 
-  M T::* m,
-  typename J = value<M> >
+template<typename N, typename T, typename M, M T::* m, typename J = value<M> >
 struct member;
 ```
 * **N** - *имя* поля
@@ -111,9 +106,9 @@ JSON_NAME(string)
 typedef wjson::object<
   foo,
   wjson::member_list<
-    wjson::member<n_flag, foo,bool,  &foo::flag>,
-    wjson::member<n_value, foo,int,  &foo::value>,
-    wjson::member<n_string, foo,std::string,  &foo::string>
+    wjson::member<n_flag,   foo, bool, &foo::flag>,
+    wjson::member<n_value,  foo, int,  &foo::value>,
+    wjson::member<n_string, foo,std::string, &foo::string>
   >
 > foo_json;
 
@@ -130,10 +125,10 @@ typedef wjson::object<
 typedef wjson::object<
   bar,
   wjson::member_list<
-    wjson::member<n_flag, foo,bool,  &foo::flag>,
-    wjson::member<n_value, foo,int,  &foo::value>,
-    wjson::member<n_string, foo,std::string,  &foo::string>,
-    wjson::member<n_data, bar, std::vector<int>,  &bar::data, vint_json>
+    wjson::member<n_flag,   foo, bool, &foo::flag>,
+    wjson::member<n_value,  foo, int,  &foo::value>,
+    wjson::member<n_string, foo, std::string, &foo::string>,
+    wjson::member<n_data,   bar, std::vector<int>, &bar::data, vint_json>
   >
 > bar2_json;
 
@@ -154,6 +149,5 @@ int main()
 {"flag":false,"value":0,"string":"Привет Мир","data":[1,2]
 {"flag":true,"value":0,"string":"Привет Мир","data":[1,2,3]}
 ```
-
 
 [<< Назад](http://github.lan/cpp/wjson/wikis/home)
