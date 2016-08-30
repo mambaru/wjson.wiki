@@ -1,3 +1,5 @@
+[<< Назад](http://github.lan/cpp/wjson/wikis/home)
+
 Поддерживаются ассоциативные контейнеры:
 
 * map
@@ -103,3 +105,4 @@ struct dict_vector: dict< std::vector< field< value<std::string>, VJ > >, R > {}
 template<typename VJ, int R>
 struct dict_deque: dict< std::deque< field< value<std::string>,VJ > >, R > {};
 ```
+[<< Назад](http://github.lan/cpp/wjson/wikis/home)
