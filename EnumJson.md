@@ -149,12 +149,15 @@ int main()
   e.code = static_cast<int>(error_code::InvalidJSON);
   error_json::serializer()(e, std::ostream_iterator<char>(std::cout) );
   std::cout << std::endl;
-  // {"code":1,"message":"Invalid JSON."}
 }
 ```
+Вывод:
+```sh
+{"code":1,"message":"Invalid JSON."}
+```
+
 
 Для сериализации числа в виде набора флагов:
-
 ```cpp
 template< typename T, typename L, char Sep = ','>
 struct flags;
