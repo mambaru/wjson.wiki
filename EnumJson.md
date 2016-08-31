@@ -5,7 +5,7 @@ template< typename T, typename L>
 struct enumerator;
 ```
 
-* **T** - сериализуемый тип (```enum``` или ```enum class```)
+* **T** - сериализуемый тип (```enum```, ```enum class``` или интегральный тип)
 * **L** - JSON-описание полей (список) сериализуемого типа ```wjson::member_list```
 
 JSON-описание для элемента перечисления:
@@ -14,7 +14,7 @@ template<typename N, typename T, T v>
 struct enum_value;
 ```
 * **N** - текст связанный с эти значением
-* **T** - тип перечисления
+* **T** - тип значения
 * **M** - значение связанное с указанным текстом
 
 Пример:
@@ -80,10 +80,11 @@ int main()
   std::cout << std::endl;
 }
 ```
-
 Вывод:
+```cpp
 ["one","two","three"]
 ["one","two","three","four","five","Привет мир!"]
+```
 
 Обратите внимание, что со значением можно связывать любой текст. Это очень удобно для передачи кодов ошибок:
 
@@ -151,4 +152,73 @@ int main()
   // {"code":1,"message":"Invalid JSON."}
 }
 ```
+
+Для сериализации числа в виде набора флагов:
+
+```cpp
+template< typename T, typename L, char Sep = ','>
+struct flags;
+```
+* **T** - сериализуемый тип (```enum```, ```enum class``` или интегральный тип)
+* **L** - JSON-описание полей (список) сериализуемого типа ```wjson::member_list``` с перечислением элементов ```wjson::enum_value```
+* **Sep** - если в качество разделителя указана запятая, то сериализуеться в JSON-массив, в остальных случаях в JSON-строку, в которой элементы разделены указанным символом.
+
+Пример:
+
+```cpp
+#include <wjson/json.hpp>
+#include <wjson/strerror.hpp>
+#include <iostream>
+
+template<char S>
+struct flags_json
+{
+  JSON_NAME2(w1, "жил")
+  JSON_NAME2(w2, "был")
+  JSON_NAME2(w4, "у")
+  JSON_NAME2(w8, "бабушки")
+  JSON_NAME2(w16, "серенький")
+  JSON_NAME2(w32, "козлик")
  
+  typedef ::wjson::flags<
+    int,
+    ::wjson::member_list<
+      ::wjson::enum_value< w1, int, 1>,
+      ::wjson::enum_value< w2, int, 2>,
+      ::wjson::enum_value< w4, int, 4>,
+      ::wjson::enum_value< w8, int, 8>,
+      ::wjson::enum_value< w16, int, 16>,
+      ::wjson::enum_value< w32, int, 32>
+    >,
+    S
+  > type;
+
+  typedef typename type::serializer serializer;
+  typedef typename type::target target;
+  typedef typename type::member_list member_list; 
+};
+
+int main()
+{
+  std::string json = "\"жил был серенький козлик\"";
+  int val = 0;
+  flags_json<' '>::serializer()(val, json.begin(), json.end(), 0 );
+  std::cout << val << std::endl;
+
+  flags_json<' '>::serializer()(63, std::ostream_iterator<char>(std::cout) );
+  std::cout << std::endl;
+
+  flags_json<','>::serializer()(48, std::ostream_iterator<char>(std::cout) );
+  std::cout << std::endl;
+
+  flags_json<'|'>::serializer()(51, std::ostream_iterator<char>(std::cout) );
+  std::cout << std::endl;
+}
+```
+Вывод:
+```bash
+51
+"жил был у бабушки серенький козлик"
+["серенький","козлик"]
+"жил|был|серенький|козлик"
+```
