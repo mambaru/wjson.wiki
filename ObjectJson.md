@@ -1,4 +1,4 @@
-[<< Назад](http://github.lan/cpp/wjson/wikis/home)
+[<< Назад](home)
 
 JSON-описание сериализации структур данных:
 ```cpp
@@ -244,4 +244,4 @@ int main()
 [true,0,"Привет Мир",[[true,0,"Привет Мир"]],[true,0,"Привет Мир"]]
 ```
 
-[<< Назад](http://github.lan/cpp/wjson/wikis/home)
+[<< Назад](home)
