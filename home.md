@@ -20,7 +20,7 @@ cmake ..
 cd ../../wjson
 mkdir build
 cd build
-cmake -DWJSON_BUILD_ALL=ON ..
+cmake -DBUILD_TESTING=ON ..
 make
 cd ./tests
 ctest
